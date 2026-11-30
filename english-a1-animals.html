@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>五句全对，我还是找出了三个问题</title>
+<meta name="description" content="一段 18 秒的英语录音，五句全对，逐句拆开看节奏、冠词和复数。">
+<style>
+  :root{
+    --ink:#1f1b16; --soft:#5d554c; --muted:#8b8177;
+    --line:#ece4da; --bg:#fffaf4; --card:#fff;
+    --coral:#d05a3c; --coral-soft:#fdf0ea;
+    --blue:#2f5d8a; --blue-soft:#eef3f9;
+    --green:#3f7a52; --green-soft:#eef6f0;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:17px;line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:660px;margin:0 auto;padding:0 22px 90px}
+
+  /* ── 头图 ── */
+  .hero{
+    margin:0 -22px 0;padding:46px 26px 38px;
+    background:linear-gradient(160deg,#fff3e9 0%,#fdece2 55%,#fbe6dc 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .hero .kicker{
+    display:inline-block;font-size:12px;letter-spacing:.14em;
+    color:#a8543a;background:#fff;border:1px solid #f2d9cb;
+    padding:5px 12px;border-radius:999px;font-weight:600;
+  }
+  .hero h1{
+    font-size:30px;line-height:1.45;margin:18px 0 10px;
+    letter-spacing:-.015em;font-weight:800;
+  }
+  .hero h1 em{font-style:normal;color:var(--coral)}
+  .hero p{margin:0;font-size:15px;color:#7a6a5c;line-height:1.8}
+
+  /* ── 章节 ── */
+  h2{font-size:20px;margin:48px 0 6px;letter-spacing:-.01em;line-height:1.5}
+  h2 .n{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:26px;height:26px;margin-right:10px;border-radius:8px;
+    background:var(--coral);color:#fff;font-size:13px;font-weight:700;
+    vertical-align:2px;
+  }
+  .lead{color:var(--soft);font-size:15px;margin:0 0 18px;line-height:1.85}
+
+  p{margin:0 0 16px}
+  .en{font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.75}
+
+  /* ── 引句卡 ── */
+  .script{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 0;margin:6px 0 12px;overflow:hidden}
+  .row{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:11px 18px;border-bottom:1px solid #f6f0e9;align-items:baseline}
+  .row:last-child{border-bottom:none}
+  .row .no{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .row .en{font-size:16.5px}
+  .row .zh{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+  .hl{background:#fff1c9;border-radius:3px;padding:0 3px}
+  .hl-b{background:var(--blue-soft);color:var(--blue);border-radius:3px;padding:0 3px}
+
+  /* ── 发现卡 ── */
+  .find{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:14px 0}
+  .find .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+  .t-ok{background:var(--green-soft);color:var(--green)}
+  .t-no{background:var(--coral-soft);color:var(--coral)}
+  .find h3{font-size:17px;margin:0 0 8px;line-height:1.55}
+  .find p{margin:0 0 10px;font-size:15.5px;color:#3a332c;line-height:1.85}
+  .find p:last-child{margin-bottom:0}
+
+  /* ── 时长条 ── */
+  .bars{margin:6px 0 8px}
+  .brow{display:grid;grid-template-columns:74px 1fr 58px;gap:10px;align-items:center;margin:7px 0;font-size:13.5px}
+  .brow .lab{color:var(--soft);font-family:Georgia,serif}
+  .brow .track{height:10px;background:#f2ebe3;border-radius:5px;overflow:hidden}
+  .brow .track i{display:block;height:100%;border-radius:5px;background:#d8c3b2}
+  .brow.slow .track i{background:var(--coral)}
+  .brow .val{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+
+  /* ── 版本卡 ── */
+  .ver{border-radius:16px;padding:20px 22px;margin:14px 0;background:var(--card);border:1px solid var(--line);border-left:5px solid #b9b0a6}
+  .ver.v2{border-left-color:var(--blue)}
+  .ver.v3{border-left-color:#7c5aa6}
+  .ver .vh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .ver .vh b{font-size:16.5px}
+  .ver .vh span{font-size:12.5px;color:var(--muted)}
+  .pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#f2ede7;color:#6b6257;letter-spacing:.04em}
+  .ver.v2 .pill{background:var(--blue-soft);color:var(--blue)}
+  .ver.v3 .pill{background:#f2ecf8;color:#6b4a94}
+  .ver .en{font-size:16px;line-height:2}
+  .ver .note{font-size:13.5px;color:var(--muted);border-top:1px dashed var(--line);margin-top:12px;padding-top:10px;line-height:1.8}
+
+  /* ── 清单 ── */
+  ol{padding-left:0;margin:10px 0;list-style:none;counter-reset:it}
+  ol li{counter-increment:it;position:relative;padding-left:34px;margin:14px 0;font-size:15.5px;line-height:1.85}
+  ol li::before{
+    content:counter(it);position:absolute;left:0;top:2px;
+    width:22px;height:22px;border-radius:7px;background:var(--coral-soft);color:var(--coral);
+    font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  }
+  ol li b{color:var(--ink)}
+
+  /* ── 收尾 ── */
+  .end{
+    margin:44px 0 0;padding:26px 24px;border-radius:18px;
+    background:linear-gradient(150deg,#fff4ec,#fdeee5);border:1px solid #f3ded0;
+    font-size:16px;line-height:2;color:#4a3f36;
+  }
+  .end b{color:var(--coral)}
+
+  /* ── 标签 ── */
+  .tags{margin-top:40px;padding-top:26px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:9px}
+  .tags a{
+    font-size:13.5px;color:#5b6b7a;background:#eef2f6;border-radius:999px;
+    padding:6px 14px;text-decoration:none;
+  }
+  .tags a:hover{background:#e2e9f0}
+
+  footer{margin-top:34px;font-size:12.5px;color:#a09689;line-height:1.9}
+
+  @media (max-width:430px){
+    body{font-size:16.5px}
+    .hero h1{font-size:26px}
+    .wrap{padding:0 18px 70px}
+    .hero{margin:0 -18px;padding:38px 22px 32px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <span class="kicker">18 秒 · 五句话 · 一次课堂诊断</span>
+    <h1>五句全对，<br>我还是找出了<em>三个问题</em></h1>
+    <p>一段很短的口语练习，我把每个词的时间都量了一遍。<br>结论有点意外：一个语法错误都没有。</p>
+  </div>
+
+  <p class="lead" style="margin-top:34px">前些天一个学生录了 18 秒：五张动物卡，一张一张问，问完自己答。我把这段听了十几遍，逐句拆开看。</p>
+
+  <h2><span class="n">1</span>先看原话</h2>
+  <p class="lead">五组，一模一样的问法，只换动物。中间没有一次改口重来。</p>
+
+  <div class="script">
+    <div class="row"><span class="no">01</span><div><span class="en">What’s this? It’s <span class="hl">an</span> elephant.</span><span class="zh">大象</span></div></div>
+    <div class="row"><span class="no">02</span><div><span class="en">What’s this? It’s <span class="hl">a</span> monkey.</span><span class="zh">猴子</span></div></div>
+    <div class="row"><span class="no">03</span><div><span class="en">What’s this? It’s <span class="hl">a</span> panda.</span><span class="zh">熊猫</span></div></div>
+    <div class="row"><span class="no">04</span><div><span class="en">What’s this? It’s <span class="hl">a</span> lion.</span><span class="zh">狮子</span></div></div>
+    <div class="row"><span class="no">05</span><div><span class="en">What’s this? It’s <span class="hl">a</span> tiger.</span><span class="zh">老虎</span></div></div>
+  </div>
+
+  <h2><span class="n">2</span>三个发现</h2>
+
+  <div class="find">
+    <span class="tag t-ok">发现一 · 对的</span>
+    <h3>冠词五次全对</h3>
+    <p>elephant 前面用了 <b>an</b>，其余四个都用 <b>a</b>，一个都没错。</p>
+    <p>这一关比看起来难过。很多刚学的孩子会把它们统一说成 «a elephant»，因为脑子里先有「一个」，才有「元音开头」。能全程分开，说明她不是背下来的，是听出来的。</p>
+  </div>
+
+  <div class="find">
+    <span class="tag t-no">发现二 · 卡住的地方</span>
+    <h3>五组里有两组特别慢</h3>
+    <p>五组的用时分别是 2.86、4.42、1.58、2.96、1.50 秒。慢的那两组，正好是 monkey 和 lion。</p>
+    <div class="bars">
+      <div class="brow"><span class="lab">elephant</span><span class="track"><i style="width:65%"></i></span><span class="val">2.86 s</span></div>
+      <div class="brow slow"><span class="lab">monkey</span><span class="track"><i style="width:100%"></i></span><span class="val">4.42 s</span></div>
+      <div class="brow"><span class="lab">panda</span><span class="track"><i style="width:36%"></i></span><span class="val">1.58 s</span></div>
+      <div class="brow slow"><span class="lab">lion</span><span class="track"><i style="width:67%"></i></span><span class="val">2.96 s</span></div>
+      <div class="brow"><span class="lab">tiger</span><span class="track"><i style="width:34%"></i></span><span class="val">1.50 s</span></div>
+    </div>
+    <p>而且停的位置不一样：说 monkey 之前，她停了一秒多才开口；说 lion 的时候，是把前面的 «a» 拖长了。</p>
+    <p>这两个词恰好是拼写最不直观的两个——monkey 的 -ey 读 <span class="en">/i/</span>，不是 /eɪ/；lion 是两个音节 <span class="en">/ˈlaɪ.ən/</span>，不是一个音节。不是句子不会，是这两个词还没到嘴边。</p>
+  </div>
+
+  <div class="find">
+    <span class="tag t-no">发现三 · 空着的地方</span>
+    <h3>一次复数都没有</h3>
+    <p>整段没有出现过 elephants、pandas。<b>这不是错，是没考到。</b></p>
+    <p>五张卡都是单个的动物，问句永远是 <span class="en">What’s this?</span>，答案永远是 <span class="en">It’s a …</span>。复数和 <span class="en">What are these?</span> 这一整块，被这次练习完美绕开了。</p>
+  </div>
+
+  <h2><span class="n">3</span>所以怎么改</h2>
+  <p class="lead">同一个骨架，往上走三级。第一级不改字，后两级各加一样东西。</p>
+
+  <div class="ver">
+    <div class="vh"><span class="pill">V1</span><b>一个字都不改</b><span>只把两处停顿压平</span></div>
+    <div class="en">What’s this? It’s an elephant.<br>What’s this? It’s a monkey.<br>What’s this? It’s a panda.<br>What’s this? It’s a lion.<br>What’s this? It’s a tiger.</div>
+    <div class="note">原话就是对的，所以这一版的任务不是改，是说顺。先把五个动物词单独快答一遍，再放回整句里——两处空档会自己消失。</div>
+  </div>
+
+  <div class="ver v2">
+    <div class="vh"><span class="pill">V2</span><b>每句加一个形容</b><span>再换一次复数和问法</span></div>
+    <div class="en">What’s this? — It’s an elephant. It’s big and grey.<br>What’s this? — It’s a monkey. It’s small and funny.<br>What are these? — They’re pandas. They’re black and white.<br>What’s that? — It’s a lion. It’s strong.<br>What’s this? — It’s a tiger. It’s orange and black.</div>
+    <div class="note">加了三样：颜色和大小、第 3 张换成复数 They’re…、第 4 张换成 What’s that?。三个词 big、grey、funny 就能让每句话长一倍。</div>
+  </div>
+
+  <div class="ver v3">
+    <div class="vh"><span class="pill">V3</span><b>连成一小段</b><span>从答题变成说话</span></div>
+    <div class="en">Look at this picture. There are five animals.<br>This is an elephant. It’s big and grey.<br>This is a monkey. It’s small and funny, and it can climb trees.<br>These are pandas. They’re black and white.<br>That’s a lion. It’s strong.<br>And this is a tiger. It’s orange and black.<br>I like all of them.</div>
+    <div class="note">开头一句把人带进来，单数用 This is、复数用 These are，中间第一次出现动词 it can climb trees，最后一句收个尾。还是初级词，但已经不像在考试了。</div>
+  </div>
+
+  <h2><span class="n">4</span>在家陪练，就这样练</h2>
+  <p class="lead">不背整篇，只换下面这四件事。</p>
+  <ol>
+    <li><b>每个名词后面加一个形容。</b>big、small、grey、black、white、funny、strong——七个词，够用一整年。一张卡说两句：先说名字，再说一个特征。</li>
+    <li><b>加一轮复数。</b>同一张卡放两张图，问句就变成 What are these?，答案变成 They’re elephants. 这一关现在完全空着。</li>
+    <li><b>换问法。</b>What’s this? 问手边的，What’s that? 问远处的，Is it a …? 用来猜。同一个答案，三种开门方式。</li>
+    <li><b>专攻 monkey 和 lion。</b>整段只在这两个词上卡了 1.4 秒。做成闪卡只练这两个，先快答，再放回句子。</li>
+  </ol>
+
+  <div class="end">
+    全对的时候最容易停下来。<br>
+    但全对只说明这一关过了，不说明下一关也过了。<br><br>
+    判断一次练习有没有用，不看错了几个，<b>看有没有长出新东西</b>。
+  </div>
+
+  <div class="tags">
+    <a href="#">#英语启蒙</a>
+    <a href="#">#小学英语</a>
+    <a href="#">#英语口语</a>
+    <a href="#">#自然拼读</a>
+    <a href="#">#英语学习</a>
+    <a href="#">#陪孩子学英语</a>
+    <a href="#">#深圳英语</a>
+    <a href="#">#广州英语</a>
+    <a href="#">#大湾区</a>
+  </div>
+
+  <footer>
+    18 秒口语录音的逐句拆解 · 时长由语音识别模型逐词测量<br>
+    文中句子均为练习用语，不涉及任何个人信息。
+  </footer>
+
+</div>
+</body>
+</html>
